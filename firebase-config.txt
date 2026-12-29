@@ -1,0 +1,2 @@
+Belum diisi: aplikasi berjalan tanpa login dan data tersimpan di browser.
+Untuk mengaktifkan login admin, ganti seluruh isi file ini dengan konfigurasi web dari Firebase Console (lihat README.md).

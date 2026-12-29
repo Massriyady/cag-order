@@ -1,0 +1,471 @@
+/* ==========================================================
+   CAG Order — gaya dokumen cetak, mengikuti template CAG_006.
+   Ukuran font, warna, dan lebar kolom diukur dari PDF template.
+   ========================================================== */
+.doc-page {
+  --d-blue: #0b6aa2;
+  --d-navy: #173067;
+  --d-zebra: #eaf4fb;
+  --d-line: #9cc3da;
+  --d-pink: #e13fc8;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 11mm 15mm 12mm;
+  margin: 0 auto;
+  background: #fff;
+  color: #000;
+  font-family: Arial, 'Liberation Sans', 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.15;
+  text-align: left;
+  box-sizing: border-box;
+  position: relative;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.doc-page *,
+.doc-page *::before,
+.doc-page *::after {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc-page table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.doc-page th {
+  font-weight: 700;
+  text-align: left;
+}
+.doc-page .b {
+  font-weight: 700;
+}
+.doc-page .ctr {
+  text-align: center;
+}
+.doc-page .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- kop & judul ---------- */
+.d-kop {
+  display: grid;
+  grid-template-columns: 85pt 1fr;
+  align-items: center;
+  column-gap: 6pt;
+  min-height: 82pt;
+  padding: 0 0 10pt 5pt;
+  border-bottom: 3pt solid #2b2b2b;
+}
+.d-kop img {
+  width: 75pt;
+  max-height: 72pt;
+  object-fit: contain;
+}
+.k-txt {
+  text-align: center;
+}
+.k-name {
+  font-size: 17pt;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.k-addr {
+  font-size: 7.5pt;
+  color: #6f8fb5;
+}
+.d-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 15pt;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: var(--d-navy);
+  margin: 9pt 0 7pt;
+}
+
+/* ---------- blok info ---------- */
+.d-info {
+  background: var(--d-zebra);
+  border-top: 0.75pt solid var(--d-line);
+  border-bottom: 0.75pt solid var(--d-line);
+}
+.d-info th,
+.d-info td {
+  padding: 1.5pt 0;
+  vertical-align: top;
+}
+.d-info th {
+  padding-left: 5pt;
+  color: var(--d-blue);
+  white-space: nowrap;
+}
+.d-info td {
+  color: var(--d-navy);
+}
+.i-v {
+  display: flex;
+  gap: 2.5pt;
+}
+.i-v > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.d-project {
+  margin-top: 8pt;
+}
+.d-intro {
+  font-weight: 700;
+  color: var(--d-blue);
+  margin: 7pt 0 4pt;
+}
+.d-para {
+  margin: 8pt 0 6pt;
+}
+
+/* ---------- tabel barang ---------- */
+.d-items thead {
+  display: table-header-group;
+}
+.doc-page .d-items th {
+  background: var(--d-blue);
+  color: #fff;
+  text-align: center;
+  padding: 2.6pt 3pt;
+  border: 0.5pt solid var(--d-line);
+}
+.d-items td {
+  border: 0.5pt solid var(--d-line);
+  padding: 2.8pt 3.4pt 2.8pt 4pt;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.d-items tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.d-items tbody tr:nth-child(even) td {
+  background: var(--d-zebra);
+}
+.d-items td.txt {
+  white-space: pre-line;
+}
+.d-items td.num {
+  overflow-wrap: normal;
+}
+.d-items td.empty {
+  color: #888;
+  font-style: italic;
+  padding: 10pt;
+}
+
+/* ---------- catatan & ringkasan ---------- */
+.d-sum {
+  display: grid;
+  grid-template-columns: 266pt 1fr;
+  column-gap: 5pt;
+  margin-top: 15pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.s-note {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  color: var(--d-blue);
+  margin-bottom: 2.5pt;
+}
+.s-box {
+  min-height: 75pt;
+  border: 0.75pt solid var(--d-line);
+  border-left: 2.25pt solid var(--d-pink);
+  padding: 4pt 6pt;
+  font-size: 8pt;
+}
+.s-box > div {
+  padding: 1.2pt 0;
+}
+.s-box.blue {
+  border-left-color: var(--d-blue);
+  font-size: 8.5pt;
+  min-height: 97pt;
+}
+.s-box.blue > div {
+  padding: 1.7pt 0;
+}
+.bank {
+  text-align: center;
+}
+.bank-n {
+  font-weight: 700;
+  font-size: 9pt;
+  margin: 4pt 0;
+}
+.bank-s {
+  font-size: 7.5pt;
+}
+.s-tot {
+  align-self: start;
+  margin-top: 5pt;
+}
+.s-tot th,
+.s-tot td {
+  padding: 1.55pt 0;
+  font-weight: 400;
+}
+.doc-page .s-tot th {
+  padding-left: 2.5pt;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.doc-page .s-tot .num {
+  padding-right: 3.5pt;
+}
+.doc-page .s-tot tr.b th,
+.s-tot tr.b td {
+  font-weight: 700;
+}
+.s-tot tr.tot {
+  background: var(--d-blue);
+}
+.doc-page .s-tot tr.tot th,
+.s-tot tr.tot td {
+  color: #fff;
+  font-weight: 700;
+  font-size: 9pt;
+  padding-top: 2.6pt;
+  padding-bottom: 2.6pt;
+}
+.d-words {
+  font-size: 7.5pt;
+  font-style: italic;
+  margin-top: 5pt;
+}
+.d-terms {
+  text-align: center;
+  font-size: 7pt;
+  margin-top: 9pt;
+}
+.d-terms > div {
+  padding: 0.6pt 0;
+}
+.d-terms .agree {
+  font-size: 7.5pt;
+  margin-top: 4.5pt;
+}
+
+/* ---------- tanda tangan ---------- */
+.d-sign {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.d-sign.right {
+  width: 160pt;
+  margin: 5pt 25pt 0 auto;
+  font-size: 7.5pt;
+}
+.d-sign.right.inv {
+  font-size: 8.5pt;
+  margin-top: 7pt;
+}
+.d-sign.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.sg {
+  text-align: center;
+}
+.sg-h b,
+.sg-h span {
+  display: block;
+}
+.sg-h span {
+  font-size: 7.5pt;
+}
+.sg-space {
+  height: 34pt;
+}
+.d-sign.inv .sg-space {
+  height: 44pt;
+  padding-top: 4pt;
+}
+.meterai {
+  font-size: 6.5pt;
+  color: #8a8a8a;
+}
+.dotline {
+  width: 106pt;
+  max-width: 88%;
+  margin: 0 auto 1.5pt;
+  border-bottom: 0.9pt dotted #000;
+}
+.sg-n {
+  padding: 0 4pt;
+}
+.d-sign.inv .sg-s {
+  font-weight: 700;
+}
+.do-sign {
+  padding-top: 5pt;
+}
+.do-sign .stamp {
+  text-align: center;
+  font-size: 7pt;
+  margin-bottom: 5pt;
+}
+.do-sign .dotline {
+  width: 70pt;
+}
+.do-sign .sg-space {
+  height: 42pt;
+}
+.d-sign.bast {
+  margin-top: 20pt;
+}
+.d-sign.bast .sg-space {
+  height: 46pt;
+}
+.d-sign.bast .dotline {
+  width: 90pt;
+}
+.d-note {
+  font-size: 7pt;
+  margin-top: 5pt;
+}
+
+/* ---------- penutup ---------- */
+.d-foot {
+  text-align: center;
+  font-size: 7pt;
+  margin-top: 9pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.d-foot > div {
+  padding: 1.4pt 0;
+}
+.d-foot .thx {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--d-blue);
+  margin-bottom: 1.5pt;
+}
+
+/* ---------- KUITANSI ---------- */
+.doc-page.d-kw {
+  min-height: 148mm;
+  font-size: 9pt;
+}
+.kw-no {
+  margin-top: 8pt;
+}
+.d-title.kw {
+  color: var(--d-blue);
+  margin: 3pt 0 11pt;
+}
+.kw-row {
+  display: grid;
+  grid-template-columns: 111pt 14pt 1fr;
+  padding-left: 2pt;
+}
+.kw-row > div {
+  padding: 4.5pt 0;
+}
+.kw-row > .kw-v {
+  padding-left: 5pt;
+  padding-right: 5pt;
+  overflow-wrap: anywhere;
+}
+.kw-v.words {
+  background: var(--d-zebra);
+  border-top: 0.75pt solid #555;
+  border-left: 3pt solid #1fa6e6;
+  margin-left: -2pt;
+  font-weight: 700;
+  font-style: italic;
+}
+.kw-v.pay {
+  border-bottom: 0.75pt solid #555;
+}
+.kw-date {
+  text-align: right;
+  margin-top: 26pt;
+}
+.kw-bottom {
+  display: grid;
+  grid-template-columns: 1fr 160pt;
+  padding-right: 38pt;
+  align-items: start;
+  break-inside: avoid;
+}
+.kw-amt {
+  display: flex;
+  gap: 18pt;
+  padding: 22pt 0 0 5pt;
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--d-blue);
+}
+.kw-sign {
+  text-align: center;
+  font-size: 8.5pt;
+}
+.kw-space {
+  height: 44pt;
+  padding-top: 3pt;
+}
+
+/* ---------- cetak ----------
+   Ukuran kertas & skala "muat 1 halaman" dipilih di atas pratinjau.
+   app.js menulis @page { size } sesuai kertas, lalu memberi tiap halaman
+   lebar kertas dan zoom (bukan transform, agar pemisah halaman tetap benar). */
+@media screen {
+  #print-root {
+    display: none;
+  }
+  /* diukur sebentar tanpa terlihat untuk menghitung skala */
+  #print-root.measure {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -10000px;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #print-root.measure .doc-page {
+    min-height: 0;
+    box-shadow: none;
+  }
+}
+@media print {
+  /* cadangan; ditimpa app.js sesuai pilihan kertas */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body.printing > *:not(#print-root) {
+    display: none !important;
+  }
+  body.printing #print-root {
+    display: block !important;
+  }
+  #print-root .doc-page {
+    margin: 0 auto;
+    min-height: 0;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  #print-root .doc-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
