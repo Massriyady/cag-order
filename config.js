@@ -11,7 +11,7 @@
   var CAG = (window.CAG = window.CAG || {});
 
   CAG.config = {
-    APP_VERSION: '1.0.0',
+    APP_VERSION: '1.0.1',
     EXCELJS_URL: 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',
     DEFAULT_LETTERHEAD: CAG.LOGO || 'logo.png', // logo di kop surat (logo.js)
 

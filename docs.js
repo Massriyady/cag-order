@@ -198,6 +198,17 @@
   function td(cls, html) {
     return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>';
   }
+  /* Satuan panjang (mis. "eksemplar") melebarkan kolom Unit, diambil dari kolom Description. */
+  function moneyCols(list) {
+    var len = list.reduce(function (m, it) {
+      return String(it.unit || '').split(/\s+/).reduce(function (a, s) { return Math.max(a, s.length); }, m);
+    }, 0);
+    var add = Math.min(30, Math.max(0, len - 6) * 4.5);
+    var c = COLS_MONEY.slice();
+    c[2] -= add;
+    c[4] += add;
+    return c;
+  }
   function items(type, ctx) {
     var u = U();
     var isMoney = type === 'quote' || type === 'invoice';
@@ -225,7 +236,7 @@
     var heads = HEADS[type];
     if (!rows.length) rows.push('<tr><td colspan="' + heads.length + '" class="ctr empty">Belum ada barang</td></tr>');
     return (
-      '<table class="d-items">' + colgroup(isMoney ? COLS_MONEY : COLS_SHIP) +
+      '<table class="d-items">' + colgroup(isMoney ? moneyCols(list) : COLS_SHIP) +
       '<thead><tr>' + heads.map(function (h) { return '<th>' + e(h) + '</th>'; }).join('') + '</tr></thead>' +
       '<tbody>' + rows.join('') + '</tbody></table>'
     );
