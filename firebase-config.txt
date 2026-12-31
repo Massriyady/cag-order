@@ -1,2 +1,8 @@
-Belum diisi: aplikasi berjalan tanpa login dan data tersimpan di browser.
-Untuk mengaktifkan login admin, ganti seluruh isi file ini dengan konfigurasi web dari Firebase Console (lihat README.md).
+const firebaseConfig = {
+  apiKey: "AIzaSyBQ3ii8ji5YpTzg39c-ObCC2ViKKtY0rjI",
+  authDomain: "cag-order.firebaseapp.com",
+  projectId: "cag-order",
+  storageBucket: "cag-order.firebasestorage.app",
+  messagingSenderId: "624813306158",
+  appId: "1:624813306158:web:ab6954fb104ed4076e4abf"
+};
